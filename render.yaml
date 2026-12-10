@@ -2,16 +2,10 @@ services:
   - type: web
     name: techquest-2027-round2
     runtime: docker
-    plan: starter
+    plan: free
     autoDeploy: true
     healthCheckPath: /api/health
-    disk:
-      name: techquest-data
-      mountPath: /app/data
-      sizeGB: 1
     envVars:
-      - key: PORT
-        value: "3000"
       - key: DB_PATH
         value: /app/data/techquest.db
       - key: SESSION_SECRET
