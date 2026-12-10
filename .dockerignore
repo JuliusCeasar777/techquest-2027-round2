@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+data
+legacy
+tests
+round2.html
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env

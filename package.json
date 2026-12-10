@@ -1,0 +1,14 @@
+{
+  "name": "techquest-2027-round2",
+  "version": "1.0.0",
+  "description": "TECHQUEST 2027 - Round 2: The Grand Coding Finale by Web2Hub Technologies",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHQUEST 2027 — Round 2: The Grand Coding Finale | Web2Hub Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="cinematic-bg" aria-hidden="true"></div>
+
+  <!-- First-visit cinematic reveal curtain -->
+  <div id="introCurtain" class="intro-curtain hidden" aria-hidden="true">
+    <div class="logo-medallion">
+      <div class="logo-medallion__inner">
+        <img src="/assets/web2hub-logo.jpg" alt="Web2Hub Technologies Logo">
+      </div>
+    </div>
+    <div class="intro-curtain__label">Web2Hub Technologies · TECHQUEST 2027</div>
+    <div class="intro-curtain__bar"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Clean Participant-Focused Header -->
+    <header id="mainTopbar" class="topbar-minimal">
+      <a href="#viewEntrance" class="brand-lockup" id="brandHomeLink">
+        <div class="logo-medallion logo-medallion--sm">
+          <div class="logo-medallion__inner">
+            <img src="/assets/web2hub-logo.jpg" alt="Web2Hub Technologies Logo">
+          </div>
+        </div>
+        <div class="brand-lockup__text">
+          <span class="brand-lockup__org">Web2Hub Technologies</span>
+          <span class="brand-lockup__event">TECHQUEST 2027</span>
+        </div>
+      </a>
+
+      <nav class="topbar-links" id="landingNavLinks">
+        <a href="#howItWorksSection" class="topbar-link">How It Works</a>
+        <a href="#stagesSection" class="topbar-link">3 Stages</a>
+        <a href="#competitionRules" class="topbar-link">Rules</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="live-pill" id="topStatusPill"><span class="live-pill__dot"></span>Round 2 Live</span>
+        <button id="navResultsBtn" class="btn btn-secondary btn-sm">Standings</button>
+        <button id="navEnterBtn" class="btn btn-primary btn-sm">Enter Challenge</button>
+      </div>
+    </header>
+
+    <!-- 1. GRAND ENTRANCE -->
+    <section id="viewEntrance" class="entrance-view">
+      <div class="intro-reveal">
+        <div class="logo-orbit-wrap">
+          <div class="logo-medallion">
+            <div class="logo-medallion__inner">
+              <img src="/assets/web2hub-logo.jpg" alt="Web2Hub Technologies Logo">
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-kicker">Web2Hub Technologies Presents</div>
+        <h1 class="intro-title" id="heroEventTitle">TECHQUEST 2027</h1>
+        <p class="intro-subtitle" id="heroSubtitle">Round 2 — The Grand Coding Finale</p>
+        <div class="intro-divider"></div>
+        <p class="intro-welcome">
+          Welcome, Round 2 Finalist. Debug real code, crack logic puzzles, and compete for the championship.
+        </p>
+
+        <div class="telemetry-bar">
+          <div class="stat-pill">
+            <span class="stat-pill__val">3 Stages · 500 Pts</span>
+            <span class="stat-pill__lbl">Escalating Challenges</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill__val">C · Java · Python</span>
+            <span class="stat-pill__lbl">Pick One Track</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill__val" id="heroDuration">75 Mins</span>
+            <span class="stat-pill__lbl">Timed Finale</span>
+          </div>
+        </div>
+
+        <div class="intro-cta">
+          <button id="enterChallengeBtn" class="btn btn-primary btn-lg">Enter the Challenge →</button>
+          <a href="#howItWorksSection" class="btn btn-secondary btn-lg">How It Works</a>
+          <button id="viewResultsFromHeroBtn" class="btn btn-secondary btn-lg">Standings &amp; Certificates</button>
+        </div>
+      </div>
+
+      <div class="entrance-sections">
+        <!-- 4-Step Visual Journey -->
+        <div id="howItWorksSection" class="section-block">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Simple 4-Step Flow</div>
+              <h2 class="section-title">How Round 2 Works</h2>
+            </div>
+            <span class="tag">Built for Clarity</span>
+          </div>
+
+          <div class="journey-grid">
+            <div class="journey-step">
+              <div class="journey-step__num">1</div>
+              <h4>Sign In</h4>
+              <p>Enter your Round 2 Access Code.</p>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step__num">2</div>
+              <h4>Pick Language</h4>
+              <p>Choose C, Java, or Python (locks on start).</p>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step__num">3</div>
+              <h4>Run &amp; Submit</h4>
+              <p>Check exact output/errors, then submit.</p>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step__num">4</div>
+              <h4>Win &amp; Certify</h4>
+              <p>Verified rankings and certificates.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Stage Championship Architecture -->
+        <div id="stagesSection" class="section-block">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Inside the Arena</div>
+              <h2 class="section-title">Three Escalating Stages</h2>
+            </div>
+            <span class="tag tag--stage">500 Total Points · Partial Credit</span>
+          </div>
+
+          <div class="stage-showcase-grid">
+            <div class="stage-showcase-card">
+              <div class="stage-showcase-card__top">
+                <span class="tag tag--stage">Stage 01 · Debugging</span>
+                <span class="tag tag--points">100 Pts</span>
+              </div>
+              <h3>Bug Hunt</h3>
+              <p>Find and fix hidden bugs in a broken program.</p>
+              <div class="stage-showcase-card__foot">Warm-up · Fix existing code</div>
+            </div>
+
+            <div class="stage-showcase-card">
+              <div class="stage-showcase-card__top">
+                <span class="tag tag--stage">Stage 02 · Problem-Solving</span>
+                <span class="tag tag--points">150 Pts</span>
+              </div>
+              <h3>Logic Breaker</h3>
+              <p>Write clean logic for tricky array edge cases.</p>
+              <div class="stage-showcase-card__foot">Intermediate · Precision logic</div>
+            </div>
+
+            <div class="stage-showcase-card">
+              <div class="stage-showcase-card__top">
+                <span class="tag tag--stage">Stage 03 · Grand Finale</span>
+                <span class="tag tag--points">250 Pts</span>
+              </div>
+              <h3>Code Master</h3>
+              <p>Solve the final array &amp; string challenge efficiently.</p>
+              <div class="stage-showcase-card__foot">Finale · Partial credit enabled</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Essential Rules for Participants -->
+        <div id="competitionRules" class="section-block">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Essential Rules</div>
+              <h2 class="section-title">What Every Finalist Needs to Know</h2>
+            </div>
+          </div>
+
+          <div class="rules-grid">
+            <div class="rule-card">
+              <div class="rule-num">01</div>
+              <div>
+                <h4>Language Lock</h4>
+                <p>No switching languages after starting.</p>
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-num">02</div>
+              <div>
+                <h4>Live Output &amp; Errors</h4>
+                <p><strong>Run Code</strong> shows exact output and error lines.</p>
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-num">03</div>
+              <div>
+                <h4>Partial Credit</h4>
+                <p>Every test case passed adds to your best score.</p>
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-num">04</div>
+              <div>
+                <h4>Tie-Breaker</h4>
+                <p>Ranked by score, accuracy, then fastest time.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>© 2027 Web2Hub Technologies · TECHQUEST 2027 Round 2</span>
+        <span><a href="/admin" style="color:var(--text-muted); text-decoration:none;">Organizer Login</a></span>
+      </footer>
+    </section>
+
+    <!-- 2. QUALIFIED PARTICIPANT LOGIN -->
+    <section id="viewLogin" class="center-stage hidden">
+      <div class="glass-card">
+        <div class="section-kicker" style="margin-bottom:6px;">Finalist Check-In</div>
+        <h2 class="card-title">Enter Round 2</h2>
+        <p class="card-desc">
+          Enter your assigned Participant Access Code to begin.
+        </p>
+
+        <div id="loginAlert" class="alert-banner alert-error hidden"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="accessCodeInput">Participant Access Code</label>
+            <input id="accessCodeInput" class="form-input" type="text" placeholder="e.g. TQ27-001" autocomplete="off" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Continue →</button>
+        </form>
+
+        <div style="margin-top: 16px; text-align: center;">
+          <button id="backToEntranceBtn" class="btn btn-secondary btn-sm">← Back to Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LANGUAGE SELECTION (PERMANENT LOCK) -->
+    <section id="viewLanguage" class="center-stage hidden">
+      <div class="glass-card glass-card--wide">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div class="section-kicker" style="margin-bottom:4px;">Final Step Before Starting</div>
+            <h2 class="card-title">Choose Your Programming Language</h2>
+            <p class="card-desc" style="margin-bottom:10px;">
+              Welcome, <strong id="langParticipantName">Finalist</strong> (<code id="langParticipantCode"></code>).
+              Pick the language you want to use for all three stages.
+            </p>
+          </div>
+          <button id="logoutFromLangBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+        </div>
+
+        <div class="alert-banner alert-warn">
+          <strong>Please note:</strong> Once you click <em>Start Grand Finale</em>, your language is locked for the rest of the round and your countdown timer begins immediately.
+        </div>
+
+        <div id="langCardsGrid" class="lang-grid">
+          <button type="button" class="lang-card" data-lang="c">
+            <span class="lang-card__badge">C</span>
+            <h3 class="lang-card__name">C Language</h3>
+            <p class="lang-card__meta">Standard C debugging and array/string problem solving.</p>
+          </button>
+          <button type="button" class="lang-card" data-lang="java">
+            <span class="lang-card__badge">Java</span>
+            <h3 class="lang-card__name">Java</h3>
+            <p class="lang-card__meta">Object-oriented debugging and algorithmic challenges using <code>Main</code>.</p>
+          </button>
+          <button type="button" class="lang-card" data-lang="python">
+            <span class="lang-card__badge">Python 3</span>
+            <h3 class="lang-card__name">Python</h3>
+            <p class="lang-card__meta">Clean Python debugging, logic challenges, and fast problem solving.</p>
+          </button>
+        </div>
+
+        <div class="stages-preview">
+          <div class="stage-mini">
+            <div class="stage-mini__num">Stage 1 · 100 Pts</div>
+            <div class="stage-mini__name">Bug Hunt</div>
+            <div class="stage-mini__desc">Fix bugs in existing code.</div>
+          </div>
+          <div class="stage-mini">
+            <div class="stage-mini__num">Stage 2 · 150 Pts</div>
+            <div class="stage-mini__name">Logic Breaker</div>
+            <div class="stage-mini__desc">Write clean problem-solving logic.</div>
+          </div>
+          <div class="stage-mini">
+            <div class="stage-mini__num">Stage 3 · 250 Pts</div>
+            <div class="stage-mini__name">Code Master</div>
+            <div class="stage-mini__desc">Solve the grand finale challenge.</div>
+          </div>
+        </div>
+
+        <div id="langAlert" class="alert-banner alert-error hidden"></div>
+
+        <div style="display:flex; justify-content:flex-end; gap:12px;">
+          <button id="lockLanguageBtn" class="btn btn-primary btn-lg" disabled>
+            Lock Language &amp; Start Grand Finale →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CODING ARENA -->
+    <section id="viewArena" class="arena-shell hidden">
+      <header class="arena-header">
+        <div class="brand-lockup">
+          <div class="logo-medallion logo-medallion--sm">
+            <div class="logo-medallion__inner">
+              <img src="/assets/web2hub-logo.jpg" alt="Web2Hub Logo">
+            </div>
+          </div>
+          <div class="brand-lockup__text">
+            <span class="brand-lockup__org">TECHQUEST 2027</span>
+            <span class="brand-lockup__event" style="font-size:0.85rem;" id="arenaUserLabel">Finalist</span>
+          </div>
+        </div>
+
+        <div id="stageStepper" class="stage-stepper"></div>
+
+        <div class="arena-status-group">
+          <span class="pill-badge pill-badge--lang" id="arenaLangBadge">PYTHON</span>
+          <span class="pill-badge" id="arenaScoreBadge">Score: 0 / 500</span>
+          <span class="pill-badge pill-badge--timer" id="arenaTimerBadge">75:00</span>
+          <button id="finishFinaleBtn" class="btn btn-success btn-sm">Finish Finale</button>
+        </div>
+      </header>
+
+      <!-- Dismissible Quick Guide Bar -->
+      <div id="arenaGuideBar" class="arena-guide-bar">
+        <span><strong>Quick Guide:</strong> 1. Read the task on the left → 2. Edit code &amp; click <strong>Run Code</strong> to see your exact output or error → 3. Click <strong>Submit Solution</strong> to earn points.</span>
+        <button id="dismissGuideBtn" class="btn btn-secondary btn-sm" type="button">Got it</button>
+      </div>
+
+      <div class="arena-split" id="arenaSplit">
+        <!-- Left Problem & Submissions Panel -->
+        <aside class="problem-pane" id="problemPane">
+          <div class="pane-subtabs">
+            <button type="button" class="pane-subtab active" data-panetab="problem">Problem</button>
+            <button type="button" class="pane-subtab" data-panetab="submissions" id="submissionsTabBtn">My Submissions (0)</button>
+          </div>
+
+          <div id="paneTabProblem" class="problem-scroll">
+            <div class="problem-meta">
+              <span class="tag tag--stage" id="probStageTag">Stage 1 · Bug Hunt</span>
+              <span class="tag" id="probDiffTag">Easy-Medium</span>
+              <span class="tag tag--points" id="probPointsTag">100 Points</span>
+            </div>
+            <h2 class="problem-title" id="probTitle">Loading challenge...</h2>
+            <div id="probBestStatus" class="alert-banner alert-info hidden"></div>
+
+            <div class="problem-section-label">Problem Statement</div>
+            <div class="problem-text" id="probDesc"></div>
+
+            <div class="problem-section-label">Input Format</div>
+            <div class="problem-text" id="probInputFmt"></div>
+
+            <div class="problem-section-label">Output Format</div>
+            <div class="problem-text" id="probOutputFmt"></div>
+
+            <div class="problem-section-label">Constraints</div>
+            <pre class="io-box" id="probConstraints"></pre>
+
+            <div class="problem-section-label" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span>Sample Example</span>
+              <button id="loadSampleBtn" class="btn btn-secondary btn-sm" type="button">Test Sample in Custom Input</button>
+            </div>
+            <div class="sample-grid">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <span style="font-size:0.75rem; color:var(--text-muted);">Sample Input</span>
+                  <button id="copySampleInBtn" class="btn btn-secondary btn-sm" style="padding:2px 8px; font-size:0.72rem;" type="button">Copy</button>
+                </div>
+                <pre class="io-box" id="probSampleIn"></pre>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <span style="font-size:0.75rem; color:var(--text-muted);">Expected Output</span>
+                  <button id="copySampleOutBtn" class="btn btn-secondary btn-sm" style="padding:2px 8px; font-size:0.72rem;" type="button">Copy</button>
+                </div>
+                <pre class="io-box" id="probSampleOut"></pre>
+              </div>
+            </div>
+            <div id="probExplanationWrap" style="margin-top:10px; font-size:0.84rem; color:var(--text-secondary);"></div>
+          </div>
+
+          <div id="paneTabSubmissions" class="problem-scroll hidden">
+            <h3 style="margin:0 0 12px; font-family:var(--font-display);">Stage Attempts</h3>
+            <div id="probHistoryList" style="font-size:0.84rem; color:var(--text-muted);">No runs or submissions yet.</div>
+          </div>
+        </aside>
+
+        <div id="splitterV" class="splitter-v" title="Drag to resize panels"></div>
+
+        <!-- Right Code Editor & Terminal -->
+        <main class="editor-pane">
+          <div class="editor-toolbar">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:0.83rem; font-weight:600; font-family:var(--font-mono); color:var(--text-primary);" id="editorFileLabel">solution.py</span>
+              <span style="font-size:0.74rem; color:var(--accent-green);" id="draftSavedBadge"></span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <select id="fontSizeSelect" class="btn btn-secondary btn-sm" aria-label="Editor font size">
+                <option value="13">13px</option>
+                <option value="14" selected>14px</option>
+                <option value="16">16px</option>
+                <option value="18">18px</option>
+              </select>
+              <button id="fullscreenBtn" class="btn btn-secondary btn-sm">Fullscreen</button>
+              <button id="resetCodeBtn" class="btn btn-secondary btn-sm">Reset Code</button>
+            </div>
+          </div>
+
+          <div class="editor-container">
+            <div id="monacoHost"></div>
+            <div id="fallbackEditorWrap" class="fallback-editor-wrap hidden">
+              <div id="fallbackLines" class="fallback-lines">1</div>
+              <textarea id="fallbackTextarea" class="fallback-textarea" spellcheck="false"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <span style="font-size:0.78rem; color:var(--text-muted);" id="submissionStatusLine">
+              <code>Ctrl+Enter</code> Run · <code>Ctrl+Shift+Enter</code> Submit
+            </span>
+            <div style="display:flex; gap:10px;">
+              <button id="runCodeBtn" class="btn btn-secondary">▶ Run Code</button>
+              <button id="submitCodeBtn" class="btn btn-primary">Submit Solution</button>
+            </div>
+          </div>
+
+          <div id="splitterH" class="splitter-h" title="Drag to resize output panel"></div>
+
+          <div id="terminalDrawer" class="terminal-drawer">
+            <div class="terminal-tabs">
+              <div>
+                <button class="terminal-tab-btn active" data-term="results">Output &amp; Errors</button>
+                <button class="terminal-tab-btn" data-term="custom">Custom Input</button>
+                <button class="terminal-tab-btn" data-term="console">Raw Console</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:0.76rem; font-family:var(--font-mono); color:var(--text-muted);" id="execTimingBadge">Ready</span>
+                <button id="copyConsoleBtn" class="btn btn-secondary btn-sm" type="button">Copy Output</button>
+                <button id="toggleTermSizeBtn" class="btn btn-secondary btn-sm" type="button">Expand</button>
+              </div>
+            </div>
+
+            <div id="termTabResults" class="terminal-body">
+              <p style="color:var(--text-muted); margin:0;">Click <strong>Run Code</strong> to see your program's exact output or any error details.</p>
+            </div>
+            <div id="termTabCustom" class="terminal-body hidden">
+              <textarea id="customStdinInput" class="custom-stdin" placeholder="Type custom input here to test with Run Code (leave empty to run sample examples)..."></textarea>
+            </div>
+            <div id="termTabConsole" class="terminal-body hidden">
+              <pre id="consoleOutputPre" class="io-box" style="min-height:120px;">No output yet.</pre>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- 5. RESULTS, PODIUM, LEADERBOARD & CERTIFICATES -->
+    <section id="viewResults" class="results-container hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
+        <div>
+          <div class="section-kicker" style="margin-bottom:4px;">Verified Championship Standings</div>
+          <h2 class="card-title" style="margin-bottom:4px;">TECHQUEST 2027 — Official Results</h2>
+          <p class="card-desc" style="margin:0;">Ranked by Total Score, Problems Solved, Accuracy, and Time Taken.</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button id="refreshResultsBtn" class="btn btn-secondary btn-sm">Refresh</button>
+          <button id="backFromResultsBtn" class="btn btn-primary btn-sm">← Back to Home</button>
+        </div>
+      </div>
+
+      <div id="resultsPendingBox" class="glass-card hidden" style="max-width:640px; margin:40px auto; text-align:center;">
+        <h3 style="margin-top:0; font-family:var(--font-display);">Results Verification in Progress</h3>
+        <p style="color:var(--text-secondary); line-height:1.65;">
+          Thank you for competing! Organizers at Web2Hub Technologies are verifying final submissions
+          and timings before publishing the official winners and certificates.
+        </p>
+      </div>
+
+      <div id="resultsPublishedBox" class="hidden">
+        <div id="podiumGrid" class="podium-grid"></div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Finalist</th>
+                <th>Language</th>
+                <th>Solved</th>
+                <th>Test Cases</th>
+                <th>Accuracy</th>
+                <th>Score</th>
+                <th>Time Taken</th>
+                <th>Certificate</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Finish Review Modal -->
+  <div id="finishModal" class="modal-backdrop hidden">
+    <div class="glass-card" style="max-width:520px;">
+      <div class="section-kicker" style="margin-bottom:4px;">Confirm Submission</div>
+      <h3 class="card-title" style="margin-bottom:6px;">Finish Round 2 Finale?</h3>
+      <p class="card-desc" style="margin-bottom:14px;">
+        Review your stage status below. Once you finalize, your code cannot be edited.
+      </p>
+      <div id="finishChecklist" class="finish-checklist"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button id="cancelFinishBtn" class="btn btn-secondary" type="button">Keep Coding</button>
+        <button id="confirmFinishBtn" class="btn btn-success" type="button">Confirm &amp; Finish Round 2</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Foil Certificate Modal -->
+  <div id="certModal" class="modal-backdrop hidden">
+    <div id="certPrintable" class="cert-sheet">
+      <div class="cert-sheet__inner">
+        <div class="logo-medallion logo-medallion--sm" style="width:66px; height:66px; margin:0 auto 12px;">
+          <div class="logo-medallion__inner">
+            <img src="/assets/web2hub-logo.jpg" alt="Web2Hub Logo">
+          </div>
+        </div>
+        <div style="font-size:0.74rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent-cyan); font-weight:700;">
+          Web2Hub Technologies · Official Championship Credential
+        </div>
+        <h2 style="margin:8px 0 4px; font-family:var(--font-display); font-size:1.85rem; letter-spacing:0.06em;">CERTIFICATE OF ACHIEVEMENT</h2>
+        <div style="font-size:0.9rem; color:var(--text-secondary);">TECHQUEST 2027 — Round 2: The Grand Coding Finale</div>
+
+        <p style="margin:22px 0 4px; font-size:0.86rem; letter-spacing:0.14em; color:var(--text-muted);">PROUDLY PRESENTED TO</p>
+        <div class="cert-recipient" id="certName">Participant Name</div>
+        <div style="font-size:0.96rem; color:var(--accent-cyan); font-weight:600;" id="certCollege">Institution</div>
+
+        <p style="margin:18px auto 0; max-width:560px; font-size:0.94rem; line-height:1.62; color:var(--text-primary);" id="certRecognition">
+          For outstanding performance in the national-level live debugging and algorithmic engineering finale.
+        </p>
+
+        <div class="cert-meta-row">
+          <div><strong>Standing:</strong> <span id="certRank">#1</span></div>
+          <div><strong>Score:</strong> <span id="certScore">500 / 500</span></div>
+          <div><strong>Accuracy:</strong> <span id="certAccuracy">100%</span></div>
+          <div><strong>Language:</strong> <span id="certLang">PYTHON</span></div>
+          <div><strong>Verify ID:</strong> <span id="certId" style="font-family:var(--font-mono);">W2H-TQ27</span></div>
+        </div>
+
+        <div class="cert-sigs">
+          <div class="cert-sig-line">Director, Web2Hub Technologies</div>
+          <div class="cert-sig-line">Chief Judge, TECHQUEST 2027</div>
+        </div>
+
+        <div class="no-print" style="margin-top:26px; display:flex; justify-content:center; gap:12px;">
+          <button id="printCertBtn" class="btn btn-primary">Print / Save PDF</button>
+          <button id="closeCertBtn" class="btn btn-secondary">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="integrityToast" class="toast hidden"></div>
+
+  <script src="/js/app.js" type="module"></script>
+</body>
+</html>

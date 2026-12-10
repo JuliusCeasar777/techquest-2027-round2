@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHQUEST 2027 — Launching Championship Platform | Web2Hub Technologies</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%);
+      color: #163a70;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding: 24px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(29, 95, 214, 0.18);
+      border-radius: 18px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(29, 95, 214, 0.12);
+    }
+    .logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 16px;
+      border: 2px solid #008fd6;
+      background: #fff;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    h1 { margin: 8px 0 6px; font-size: 1.65rem; color: #163a70; }
+    p { color: #2e5591; line-height: 1.6; font-size: 0.95rem; }
+    code {
+      display: inline-block;
+      background: #eef4ff;
+      border: 1px solid rgba(29, 95, 214, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #1d5fd6;
+      font-family: Consolas, monospace;
+      margin: 8px 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 24px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1d5fd6, #00b4ff);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <img src="public/assets/web2hub-logo.jpg" alt="Web2Hub Technologies Logo">
+    </div>
+    <div style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#00b4ff; font-weight:700;">
+      Web2Hub Technologies
+    </div>
+    <h1>TECHQUEST 2027 — Round 2</h1>
+    <p id="statusMsg">Connecting to the live TECHQUEST 2027 Grand Coding Finale server at <strong>http://localhost:3000</strong>...</p>
+    <div id="manualInstructions" style="display:none;">
+      <p>The backend code-execution server is not running yet. Start it in <code>d:\Round 2</code> with:</p>
+      <code>npm start</code>
+      <br>
+      <a class="btn" href="http://localhost:3000">Open http://localhost:3000</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const target = 'http://localhost:3000/';
+      if (window.location.origin === 'http://localhost:3000') {
+        window.location.replace('/');
+        return;
+      }
+      const probe = new Image();
+      probe.onload = function () {
+        window.location.replace(target);
+      };
+      probe.onerror = function () {
+        document.getElementById('statusMsg').textContent = 'TECHQUEST 2027 runs as a full-stack server for sandboxed code execution and security.';
+        document.getElementById('manualInstructions').style.display = 'block';
+      };
+      probe.src = 'http://localhost:3000/assets/web2hub-logo.jpg?t=' + Date.now();
+    })();
+  </script>
+</body>
+</html>

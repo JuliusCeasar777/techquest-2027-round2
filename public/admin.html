@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Admin Portal | TECHQUEST 2027 — Web2Hub Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .admin-wrap { max-width: 1260px; margin: 0 auto; padding: 26px 22px 60px; width: 100%; }
+    .admin-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .admin-panel { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(29,95,214,0.06); }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .admin-tab { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border-subtle); background: #ffffff; color: var(--text-secondary); font-weight: 600; cursor: pointer; font-family: inherit; }
+    .admin-tab.active { background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); border-color: var(--accent-blue); color: #ffffff; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .sev-high { color: #b91c1c; font-weight: 700; }
+    .sev-warn { color: #b45309; font-weight: 700; }
+    .sev-info { color: #1d5fd6; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="cinematic-bg" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar-minimal">
+      <div class="brand-lockup">
+        <div class="logo-medallion logo-medallion--sm">
+          <div class="logo-medallion__inner">
+            <img src="/assets/web2hub-logo.jpg" alt="Web2Hub Logo">
+          </div>
+        </div>
+        <div class="brand-lockup__text">
+          <span class="brand-lockup__org">Web2Hub Technologies · Organizer Console</span>
+          <span class="brand-lockup__event">TECHQUEST 2027 — Round 2 Admin</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-secondary btn-sm">← Participant Arena</a>
+        <button id="adminLogoutBtn" class="btn btn-danger btn-sm hidden">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- Admin Login -->
+    <section id="adminLoginSection" class="center-stage">
+      <div class="glass-card">
+        <div class="section-kicker" style="margin-bottom:6px;">Restricted Console</div>
+        <h2 class="card-title">Organizer Authentication</h2>
+        <p class="card-desc">Sign in to manage Round 2 finalists, sandboxed execution settings, live security logs, plagiarism checks, and official winners.</p>
+        <div id="adminLoginAlert" class="alert-banner alert-error hidden"></div>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label class="form-label" for="adminUser">Username</label>
+            <input id="adminUser" class="form-input" value="admin" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminPass">Password</label>
+            <input id="adminPass" class="form-input" type="password" placeholder="Enter organizer password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Organizer Console →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminDashboard" class="admin-wrap hidden">
+      <div class="admin-grid-4">
+        <div class="stat-pill"><span class="stat-pill__val" id="mParticipants">0</span><span class="stat-pill__lbl">Finalists</span></div>
+        <div class="stat-pill"><span class="stat-pill__val" id="mSubmissions">0</span><span class="stat-pill__lbl">Recent Submissions</span></div>
+        <div class="stat-pill"><span class="stat-pill__val" id="mPlagiarism">0</span><span class="stat-pill__lbl">Plagiarism Flags</span></div>
+        <div class="stat-pill"><span class="stat-pill__val" id="mSecurity">0</span><span class="stat-pill__lbl">Security Events</span></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="control">Control &amp; Execution</button>
+        <button class="admin-tab" data-tab="participants">Finalists &amp; Sessions</button>
+        <button class="admin-tab" data-tab="questions">Question Bank</button>
+        <button class="admin-tab" data-tab="submissions">Submissions &amp; Plagiarism</button>
+        <button class="admin-tab" data-tab="security">Security Audit Logs</button>
+        <button class="admin-tab" data-tab="results">Standings &amp; Publishing</button>
+      </div>
+
+      <!-- TAB: CONTROL -->
+      <div id="tab-control" class="admin-panel">
+        <h3 style="margin-top:0;">Competition &amp; Sandbox Settings</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Competition State</label>
+            <select id="cfgState" class="form-input">
+              <option value="active">Active (Live)</option>
+              <option value="paused">Paused</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Duration (Minutes)</label>
+            <input id="cfgDuration" type="number" min="15" max="180" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Results Published</label>
+            <select id="cfgPublished" class="form-input">
+              <option value="0">Hidden (Pending Verification)</option>
+              <option value="1">Published (Leaderboard &amp; Certificates Live)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Judge0 Execution API URL (Optional)</label>
+            <input id="cfgJudge0Url" class="form-input" placeholder="e.g. https://judge0-ce.p.rapidapi.com or http://localhost:2358">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Judge0 API / Auth Key (Optional)</label>
+            <input id="cfgJudge0Key" class="form-input" type="password" placeholder="Optional RapidAPI or X-Auth-Token key">
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div id="runtimeSummary" style="font-size:0.84rem; color:var(--text-secondary);"></div>
+          <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+        </div>
+      </div>
+
+      <!-- TAB: PARTICIPANTS -->
+      <div id="tab-participants" class="admin-panel hidden">
+        <h3 style="margin-top:0;">Add Qualified Finalist</h3>
+        <form id="addParticipantForm" class="form-row" style="align-items:end; margin-bottom:20px;">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Access Code</label>
+            <input id="newPCode" class="form-input" placeholder="TQ27-006" required>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Full Name</label>
+            <input id="newPName" class="form-input" placeholder="Finalist Name" required>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Institution</label>
+            <input id="newPCollege" class="form-input" placeholder="College / University">
+          </div>
+          <button type="submit" class="btn btn-primary">Add Finalist</button>
+        </form>
+
+        <div style="margin-bottom:20px; padding:14px; border-radius:10px; border:1px solid var(--border-subtle); background:#f8fbff;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">Bulk CSV Import (Format: <code>accessCode,name,college</code> per line)</strong>
+            <button id="importCsvBtn" type="button" class="btn btn-secondary btn-sm">Import Finalists</button>
+          </div>
+          <textarea id="bulkCsvInput" class="form-input" rows="3" placeholder="TQ27-006,Ananya Rao,RVCE Bangalore&#10;TQ27-007,Vikram Das,NITK Surathkal" style="font-family:var(--font-mono); font-size:0.82rem;"></textarea>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Language</th>
+                <th>Status</th>
+                <th>Session Lock</th>
+                <th>Controls</th>
+              </tr>
+            </thead>
+            <tbody id="adminParticipantsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: QUESTIONS -->
+      <div id="tab-questions" class="admin-panel hidden">
+        <h3 style="margin-top:0;">Add New Challenge</h3>
+        <form id="addQuestionForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Stage</label>
+              <select id="qStage" class="form-input">
+                <option value="1">Stage 1 — Bug Hunt</option>
+                <option value="2">Stage 2 — Logic Breaker</option>
+                <option value="3">Stage 3 — Code Master</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Language</label>
+              <select id="qLang" class="form-input">
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="c">C</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Title</label>
+              <input id="qTitle" class="form-input" placeholder="Challenge title" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Points</label>
+              <input id="qPoints" type="number" class="form-input" value="100" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Problem Statement</label>
+            <textarea id="qDesc" class="form-input" rows="3" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Starter Code</label>
+              <textarea id="qStarter" class="form-input" rows="4" style="font-family:var(--font-mono); font-size:0.82rem;"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Test Cases JSON ([{input, expectedOutput, isSample, weight}])</label>
+              <textarea id="qTests" class="form-input" rows="4" style="font-family:var(--font-mono); font-size:0.82rem;">[{"input":"5","expectedOutput":"5","isSample":true,"weight":1}]</textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Challenge</button>
+        </form>
+
+        <h3 style="margin-top:26px;">Existing Question Bank</h3>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Language</th>
+                <th>Title</th>
+                <th>Points</th>
+                <th>Cases</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminQuestionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: SUBMISSIONS & PLAGIARISM -->
+      <div id="tab-submissions" class="admin-panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="margin:0;">Plagiarism &amp; Code Similarity Monitor</h3>
+          <button id="runPlagScanBtn" class="btn btn-primary btn-sm">Run Plagiarism Scan</button>
+        </div>
+        <div style="overflow-x:auto; margin-bottom:26px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Challenge</th>
+                <th>Language</th>
+                <th>Participant A</th>
+                <th>Participant B</th>
+                <th>Similarity</th>
+                <th>Compare</th>
+              </tr>
+            </thead>
+            <tbody id="adminPlagBody"></tbody>
+          </table>
+        </div>
+
+        <h3>Recent Submissions</h3>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Finalist</th>
+                <th>Stage</th>
+                <th>Language</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>Inspect</th>
+              </tr>
+            </thead>
+            <tbody id="adminSubsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: SECURITY -->
+      <div id="tab-security" class="admin-panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="margin:0;">Competition Security &amp; Proctoring Logs</h3>
+          <button id="refreshAdminBtn" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Finalist</th>
+                <th>Event</th>
+                <th>Severity</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="adminSecBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: RESULTS -->
+      <div id="tab-results" class="admin-panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0;">Live Standings &amp; Official Winner Verification</h3>
+            <p style="margin:4px 0 0; font-size:0.84rem; color:var(--text-secondary);">Sorted by Score → Problems Solved → Accuracy → Time Taken.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="exportCsvBtn" class="btn btn-secondary btn-sm">Export CSV</button>
+            <button id="publishResultsBtn" class="btn btn-success">Publish Results &amp; Certificates</button>
+            <button id="unpublishResultsBtn" class="btn btn-secondary">Hide Results</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Finalist</th>
+                <th>Language</th>
+                <th>Solved</th>
+                <th>Cases</th>
+                <th>Accuracy</th>
+                <th>Score</th>
+                <th>Time Taken</th>
+              </tr>
+            </thead>
+            <tbody id="adminLeaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Submission Code Modal -->
+  <div id="subCodeModal" class="modal-backdrop hidden">
+    <div class="glass-card glass-card--wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;" id="subModalTitle">Submission Source</h3>
+        <button id="closeSubModalBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <pre id="subModalCode" class="io-box" style="max-height:420px; overflow:auto;"></pre>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Plagiarism Comparison Modal -->
+  <div id="plagDiffModal" class="modal-backdrop hidden">
+    <div class="glass-card glass-card--wide" style="max-width:1120px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0;" id="plagModalTitle">Side-by-Side Plagiarism Comparison</h3>
+        <button id="closePlagModalBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div class="sample-grid">
+        <div>
+          <div id="plagLabelA" style="font-size:0.8rem; color:var(--accent-cyan); font-weight:700; margin-bottom:6px;">Participant A</div>
+          <pre id="plagCodeA" class="io-box" style="max-height:420px; overflow:auto;"></pre>
+        </div>
+        <div>
+          <div id="plagLabelB" style="font-size:0.8rem; color:var(--accent-cyan); font-weight:700; margin-bottom:6px;">Participant B</div>
+          <pre id="plagCodeB" class="io-box" style="max-height:420px; overflow:auto;"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js" type="module"></script>
+</body>
+</html>
